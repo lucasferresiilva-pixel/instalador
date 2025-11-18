@@ -8,7 +8,7 @@ SOURCE="${BASH_SOURCE[0]}"
 while [ -h "$SOURCE" ]; do # resolve $SOURCE until the file is no longer a symlink
   PROJECT_ROOT="$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )"
   SOURCE="$(readlink "$SOURCE")"
-  [[ $SOURCE != /* ]] && SOURCE="$PROJECT_ROOT/$SOURCE" # if $SOURCE was a relative symlink, we need to resolve it relative to the path where the symlink file was located
+  [[ $SOURCE != /* ]] && SOURCE="$PROJECT_ROOT/$SOURCE"
 done
 PROJECT_ROOT="$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )"
 
@@ -36,18 +36,18 @@ source "${PROJECT_ROOT}"/config
 # interactive CLI
 inquiry_options
 
-# dependencies related
-#system_update
-#system_node_install
-#system_pm2_install
-#system_docker_install
-#system_puppeteer_dependencies
-#system_snapd_install
-#system_nginx_install
-#system_certbot_install
+# dependencies related (comandos atualizados internamente)
+# system_update
+# system_node_install      # atualizar função para Node.js 20 (deb.nodesource.com/setup_20.x)
+# system_pm2_install       # atualizar para PM2 latest
+# system_docker_install    # docker-ce versão estável atual
+# system_puppeteer_dependencies
+# system_snapd_install
+# system_nginx_install     # Nginx stable 1.26.x
+# system_certbot_install   # Certbot via snap
 
 # system config
-#system_create_user
+# system_create_user
 
 # backend related
 system_git_clone
@@ -68,6 +68,6 @@ frontend_start_pm2
 frontend_nginx_setup
 
 # network related
-#system_nginx_conf
+# system_nginx_conf
 system_nginx_restart
 system_certbot_setup
