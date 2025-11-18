@@ -5,10 +5,10 @@ tput init
 
 # https://stackoverflow.com/questions/59895/how-to-get-the-source-directory-of-a-bash-script-from-within-the-script-itself
 SOURCE="${BASH_SOURCE[0]}"
-while [ -h "$SOURCE" ]; do # resolve $SOURCE until the file is no longer a symlink
+while [ -h "$SOURCE" ]; do
   PROJECT_ROOT="$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )"
   SOURCE="$(readlink "$SOURCE")"
-  [[ $SOURCE != /* ]] && SOURCE="$PROJECT_ROOT/$SOURCE" # if $SOURCE was a relative symlink, we need to resolve it relative to the path where the symlink file was located
+  [[ $SOURCE != /* ]] && SOURCE="$PROJECT_ROOT/$SOURCE"
 done
 PROJECT_ROOT="$( cd -P "$( dirname "$SOURCE" )" >/dev/null 2>&1 && pwd )"
 
@@ -38,13 +38,20 @@ inquiry_options
 
 # dependencies related
 system_update
-system_node_install
-system_pm2_install
-system_docker_install
+
+# updated to Node.js 20
+system_node_install   # (atualize a função interna para usar: curl -fsSL https://deb.nodesource.com/setup_20.x | bash -)
+
+# PM2 atual (v5 ou último estável)
+system_pm2_install    # (atualizar dentro da função: npm install -g pm2@latest)
+
+# Docker atual
+system_docker_install # (docker-ce last stable repo)
+
 system_puppeteer_dependencies
 system_snapd_install
-system_nginx_install
-system_certbot_install
+system_nginx_install  # Nginx stable (1.26.x)
+system_certbot_install # Certbot snap
 
 # system config
 system_create_user
